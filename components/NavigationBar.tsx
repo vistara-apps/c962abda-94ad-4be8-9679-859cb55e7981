@@ -17,15 +17,15 @@ export function NavigationBar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="bg-card border-b border-border sticky top-0 z-50">
+    <nav className="bg-white border-b border-gray-200 sticky top-0 z-50">
       <div className="container">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-accent rounded-full flex items-center justify-center">
-              <span className="text-accent-foreground font-bold text-sm">NH</span>
+            <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
+              <span className="text-white font-bold text-sm">NH</span>
             </div>
-            <span className="font-semibold text-foreground hidden sm:block">
+            <span className="font-semibold text-gray-900 hidden sm:block">
               Nohejbal Hub
             </span>
           </div>
@@ -38,7 +38,7 @@ export function NavigationBar() {
                 <a
                   key={item.href}
                   href={item.href}
-                  className="flex items-center space-x-2 px-3 py-2 rounded-md text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors duration-200"
+                  className="flex items-center space-x-2 px-3 py-2 rounded-md text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors duration-200"
                 >
                   <Icon className="w-4 h-4" />
                   <span>{item.label}</span>
@@ -50,7 +50,7 @@ export function NavigationBar() {
           {/* Mobile menu button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted"
+            className="md:hidden p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100"
           >
             {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -58,7 +58,7 @@ export function NavigationBar() {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="md:hidden border-t border-border">
+          <div className="md:hidden border-t border-gray-200">
             <div className="py-2 space-y-1">
               {navigationItems.map((item) => {
                 const Icon = item.icon;
@@ -66,7 +66,7 @@ export function NavigationBar() {
                   <a
                     key={item.href}
                     href={item.href}
-                    className="flex items-center space-x-3 px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors duration-200"
+                    className="flex items-center space-x-3 px-3 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors duration-200"
                     onClick={() => setIsOpen(false)}
                   >
                     <Icon className="w-4 h-4" />

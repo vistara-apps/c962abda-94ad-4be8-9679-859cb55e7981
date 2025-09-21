@@ -31,7 +31,7 @@ export function getSkillLevelColor(level: string): string {
     case 'advanced':
       return 'text-red-400';
     default:
-      return 'text-muted-foreground';
+      return 'text-gray-500';
   }
 }
 
