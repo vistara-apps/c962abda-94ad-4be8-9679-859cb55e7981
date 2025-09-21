@@ -6,17 +6,17 @@ import { CommunityFeed } from '@/components/CommunityFeed';
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-gray-50">
       <NavigationBar />
-      
+
       <main className="container py-6 space-y-8">
         {/* Hero Section */}
         <section className="text-center space-y-4">
-          <h1 className="text-4xl font-bold text-foreground">
+          <h1 className="text-4xl font-bold text-gray-900">
             Nohejbal Hub Connect
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Your all-in-one digital ecosystem for Nohejbal enthusiasts. 
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            Your all-in-one digital ecosystem for Nohejbal enthusiasts.
             Connect, play, learn, and grow with the community.
           </p>
         </section>

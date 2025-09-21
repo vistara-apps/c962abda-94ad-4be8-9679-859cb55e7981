@@ -4,11 +4,11 @@
 
 @layer base {
   * {
-    @apply border-border;
+    @apply border-gray-200;
   }
-  
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-gray-50 text-gray-900;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 }
@@ -17,33 +17,33 @@
   .container {
     @apply max-w-3xl px-4 mx-auto;
   }
-  
+
   .card {
-    @apply bg-card text-card-foreground rounded-lg border shadow-card;
+    @apply bg-white text-gray-900 rounded-lg border border-gray-200 shadow-lg;
   }
-  
+
   .btn-primary {
-    @apply bg-primary text-primary-foreground hover:bg-primary/90 px-4 py-2 rounded-md font-medium transition-colors duration-200;
+    @apply bg-blue-600 text-white hover:bg-blue-700 px-4 py-2 rounded-md font-medium transition-colors duration-200;
   }
-  
+
   .btn-secondary {
-    @apply bg-muted text-muted-foreground hover:bg-muted/80 px-4 py-2 rounded-md font-medium transition-colors duration-200;
+    @apply bg-gray-100 text-gray-600 hover:bg-gray-200 px-4 py-2 rounded-md font-medium transition-colors duration-200;
   }
-  
+
   .input {
-    @apply bg-input border border-border rounded-md px-3 py-2 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring;
+    @apply bg-white border border-gray-300 rounded-md px-3 py-2 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500;
   }
-  
+
   .stat-card {
     @apply card p-6 text-center;
   }
-  
+
   .metric-value {
-    @apply text-2xl font-bold text-accent;
+    @apply text-2xl font-bold text-green-600;
   }
-  
+
   .metric-label {
-    @apply text-sm text-muted-foreground mt-1;
+    @apply text-sm text-gray-500 mt-1;
   }
 }
 

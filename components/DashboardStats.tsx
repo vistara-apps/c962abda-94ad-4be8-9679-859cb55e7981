@@ -37,7 +37,7 @@ const stats = [
     value: MOCK_METRICS.trainingModules.toString(),
     icon: PlayCircle,
     trend: '+8%',
-    color: 'text-accent',
+    color: 'text-indigo-400',
   },
   {
     label: 'Active Sponsors',
@@ -51,13 +51,13 @@ const stats = [
 export function DashboardStats() {
   return (
     <section className="space-y-4">
-      <h2 className="text-2xl font-semibold text-foreground">Hub Overview</h2>
-      
+      <h2 className="text-2xl font-semibold text-gray-900">Hub Overview</h2>
+
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
         {stats.map((stat) => {
           const Icon = stat.icon;
           return (
-            <div key={stat.label} className="stat-card animate-fade-in">
+            <div key={stat.label} className="stat-card">
               <div className="flex items-center justify-between mb-2">
                 <Icon className={`w-5 h-5 ${stat.color}`} />
                 <span className="text-xs text-green-400 font-medium">
