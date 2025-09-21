@@ -1,0 +1,30 @@
+{
+  "accountAssociation": {
+    "header": "",
+    "payload": "",
+    "signature": ""
+  },
+  "frame": {
+    "version": "1",
+    "name": "Nohejbal Hub Connect",
+    "subtitle": "Built with Zara",
+    "description": "Nohejbal Hub Connect is a Base Mini App built with Zara.",
+    "iconUrl": "https://0co.to/images/zara-2.png",
+    "homeUrl": "https://c962abda94ad4be89679859cb55e7981-c862.vercel.app",
+    "splashImageUrl": "https://c962abda94ad4be89679859cb55e7981-c862.vercel.app/splash.png",
+    "splashBackgroundColor": "#000000",
+    "heroImageUrl": "https://c962abda94ad4be89679859cb55e7981-c862.vercel.app/image.png",
+    "tagline": "Nohejbal Hub Connect",
+    "screenshotUrls": [
+      "https://c962abda94ad4be89679859cb55e7981-c862.vercel.app/screenshot.png",
+      "https://c962abda94ad4be89679859cb55e7981-c862.vercel.app/screenshot.png"
+    ],
+    "primaryCategory": "social",
+    "tags": [
+      "base",
+      "miniapp",
+      "onchainkit"
+    ],
+    "webhookUrl": "https://c962abda94ad4be89679859cb55e7981-c862.vercel.app/api/webhook"
+  }
+}
