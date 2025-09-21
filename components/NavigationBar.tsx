@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Menu, X, Home, Users, MapPin, MessageCircle, PlayCircle, Handshake } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { AuthButton } from './AuthButton';
 
 const navigationItems = [
   { label: 'Dashboard', href: '/', icon: Home },
@@ -47,6 +48,11 @@ export function NavigationBar() {
             })}
           </div>
 
+          {/* Auth Button */}
+          <div className="hidden md:block">
+            <AuthButton />
+          </div>
+
           {/* Mobile menu button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
@@ -74,6 +80,9 @@ export function NavigationBar() {
                   </a>
                 );
               })}
+              <div className="px-3 py-2 border-t border-border mt-2 pt-2">
+                <AuthButton />
+              </div>
             </div>
           </div>
         )}

@@ -14,38 +14,36 @@ export function PlayerCard({ player, variant = 'small', onConnect }: PlayerCardP
   const isLarge = variant === 'large';
 
   return (
-    <div className={`card p-${isLarge ? '6' : '4'} space-y-${isLarge ? '4' : '3'}`}>
+    <div className={`card p-6 space-y-4 hover:scale-105 transition-transform duration-200`}>
       <div className="flex items-center space-x-3">
-        <div className={`${isLarge ? 'w-12 h-12' : 'w-10 h-10'} bg-accent rounded-full flex items-center justify-center`}>
+        <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
           {player.profilePicUrl ? (
-            <img 
-              src={player.profilePicUrl} 
+            <img
+              src={player.profilePicUrl}
               alt={player.username}
               className="w-full h-full rounded-full object-cover"
             />
           ) : (
-            <span className="text-accent-foreground font-medium text-sm">
+            <span className="text-primary font-medium text-sm">
               {player.username.slice(0, 2).toUpperCase()}
             </span>
           )}
         </div>
         <div className="flex-1">
-          <h3 className={`font-medium text-foreground ${isLarge ? 'text-lg' : 'text-sm'}`}>
+          <h3 className="font-medium text-foreground text-lg">
             {player.username}
           </h3>
-          <p className={`${getSkillLevelColor(player.skillLevel)} capitalize ${isLarge ? 'text-sm' : 'text-xs'}`}>
+          <p className={`${getSkillLevelColor(player.skillLevel)} capitalize text-sm font-medium`}>
             {player.skillLevel}
           </p>
         </div>
-        {isLarge && (
-          <div className="flex items-center space-x-1">
-            <Star className="w-4 h-4 text-yellow-400 fill-current" />
-            <span className="text-sm text-muted-foreground">4.8</span>
-          </div>
-        )}
+        <div className="flex items-center space-x-1">
+          <Star className="w-4 h-4 text-accent fill-current" />
+          <span className="text-sm text-muted-foreground">4.8</span>
+        </div>
       </div>
 
-      {isLarge && player.bio && (
+      {player.bio && (
         <p className="text-sm text-muted-foreground">
           {player.bio}
         </p>
@@ -59,10 +57,10 @@ export function PlayerCard({ player, variant = 'small', onConnect }: PlayerCardP
           </div>
           <div className="flex items-center space-x-1">
             <Clock className="w-3 h-3" />
-            <span>Available</span>
+            <span>{player.availability.length > 0 ? 'Available' : 'Check schedule'}</span>
           </div>
         </div>
-        
+
         {onConnect && (
           <button
             onClick={() => onConnect(player.userId)}

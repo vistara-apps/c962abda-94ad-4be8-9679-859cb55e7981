@@ -13,40 +13,38 @@ export function SponsorBanner({ sponsor, variant = 'small', onContact }: Sponsor
   const isLarge = variant === 'large';
 
   return (
-    <div className={`card p-${isLarge ? '6' : '4'} space-y-${isLarge ? '4' : '3'}`}>
+    <div className="card p-6 space-y-4 hover:scale-105 transition-transform duration-200">
       <div className="flex items-center space-x-3">
-        <div className={`${isLarge ? 'w-12 h-12' : 'w-10 h-10'} bg-accent rounded-lg flex items-center justify-center`}>
+        <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
           {sponsor.logoUrl ? (
-            <img 
-              src={sponsor.logoUrl} 
+            <img
+              src={sponsor.logoUrl}
               alt={sponsor.name}
               className="w-full h-full rounded-lg object-cover"
             />
           ) : (
-            <Building2 className={`${isLarge ? 'w-6 h-6' : 'w-5 h-5'} text-accent-foreground`} />
+            <Building2 className="w-6 h-6 text-primary" />
           )}
         </div>
         <div className="flex-1">
-          <h3 className={`font-semibold text-foreground ${isLarge ? 'text-lg' : 'text-sm'}`}>
+          <h3 className="font-semibold text-foreground text-lg">
             {sponsor.name}
           </h3>
-          <p className={`text-muted-foreground ${isLarge ? 'text-sm' : 'text-xs'}`}>
+          <p className="text-muted-foreground text-sm">
             {sponsor.industry}
           </p>
         </div>
       </div>
 
-      {isLarge && (
-        <p className="text-sm text-muted-foreground">
-          {sponsor.offering}
-        </p>
-      )}
+      <p className="text-sm text-muted-foreground">
+        {sponsor.offering}
+      </p>
 
       <div className="flex items-center justify-between">
         <div className="text-xs text-muted-foreground">
           Contact: {sponsor.contactPerson}
         </div>
-        
+
         <div className="flex items-center space-x-2">
           {sponsor.websiteUrl && (
             <a
@@ -58,7 +56,7 @@ export function SponsorBanner({ sponsor, variant = 'small', onContact }: Sponsor
               <ExternalLink className="w-4 h-4 text-muted-foreground" />
             </a>
           )}
-          
+
           {onContact && (
             <button
               onClick={() => onContact(sponsor.sponsorId)}

@@ -16,12 +16,12 @@ export function PostCard({ post, variant = 'textOnly', onLike, onComment, onShar
   const hasImage = variant === 'withImage' && post.imageUrl;
 
   return (
-    <div className="card p-6 space-y-4">
+    <div className="card p-6 space-y-4 hover:scale-[1.02] transition-transform duration-200">
       {/* Post Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 bg-accent rounded-full flex items-center justify-center">
-            <span className="text-accent-foreground font-medium text-sm">
+          <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
+            <span className="text-primary font-medium text-sm">
               {post.authorName.slice(0, 2).toUpperCase()}
             </span>
           </div>
@@ -42,11 +42,11 @@ export function PostCard({ post, variant = 'textOnly', onLike, onComment, onShar
         <p className="text-foreground text-sm leading-relaxed">
           {post.content}
         </p>
-        
+
         {hasImage && (
-          <div className="rounded-lg overflow-hidden">
-            <img 
-              src={post.imageUrl} 
+          <div className="rounded-lg overflow-hidden border border-border">
+            <img
+              src={post.imageUrl}
               alt="Post image"
               className="w-full h-48 object-cover"
             />
@@ -57,22 +57,22 @@ export function PostCard({ post, variant = 'textOnly', onLike, onComment, onShar
       {/* Post Actions */}
       <div className="flex items-center justify-between pt-2 border-t border-border">
         <div className="flex items-center space-x-4">
-          <button 
+          <button
             onClick={() => onLike?.(post.postId)}
-            className="flex items-center space-x-2 text-muted-foreground hover:text-red-400 transition-colors duration-200"
+            className="flex items-center space-x-2 text-muted-foreground hover:text-destructive transition-colors duration-200"
           >
             <Heart className="w-4 h-4" />
             <span className="text-sm">{post.likes}</span>
           </button>
-          <button 
+          <button
             onClick={() => onComment?.(post.postId)}
-            className="flex items-center space-x-2 text-muted-foreground hover:text-blue-400 transition-colors duration-200"
+            className="flex items-center space-x-2 text-muted-foreground hover:text-primary transition-colors duration-200"
           >
             <MessageCircle className="w-4 h-4" />
             <span className="text-sm">{post.comments.length}</span>
           </button>
         </div>
-        <button 
+        <button
           onClick={() => onShare?.(post.postId)}
           className="text-muted-foreground hover:text-accent transition-colors duration-200"
         >
@@ -86,7 +86,7 @@ export function PostCard({ post, variant = 'textOnly', onLike, onComment, onShar
           {post.comments.slice(0, 2).map((comment) => (
             <div key={comment.commentId} className="flex items-start space-x-2">
               <div className="w-6 h-6 bg-muted rounded-full flex items-center justify-center">
-                <span className="text-xs font-medium">
+                <span className="text-xs font-medium text-foreground">
                   {comment.authorName.slice(0, 1).toUpperCase()}
                 </span>
               </div>

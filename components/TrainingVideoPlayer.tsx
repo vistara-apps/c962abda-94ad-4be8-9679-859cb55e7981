@@ -11,12 +11,12 @@ interface TrainingVideoPlayerProps {
 
 export function TrainingVideoPlayer({ module, onPlay }: TrainingVideoPlayerProps) {
   return (
-    <div className="card overflow-hidden">
+    <div className="card overflow-hidden hover:scale-105 transition-transform duration-200">
       {/* Video Thumbnail */}
       <div className="relative aspect-video bg-muted">
         {module.videoUrl ? (
-          <img 
-            src={`${module.videoUrl}/thumbnail`} 
+          <img
+            src={`${module.videoUrl}/thumbnail`}
             alt={module.title}
             className="w-full h-full object-cover"
           />
@@ -25,7 +25,7 @@ export function TrainingVideoPlayer({ module, onPlay }: TrainingVideoPlayerProps
             <Play className="w-12 h-12 text-muted-foreground" />
           </div>
         )}
-        
+
         <button
           onClick={() => onPlay?.(module.moduleId)}
           className="absolute inset-0 flex items-center justify-center bg-black/20 hover:bg-black/40 transition-colors duration-200 group"
@@ -58,10 +58,10 @@ export function TrainingVideoPlayer({ module, onPlay }: TrainingVideoPlayerProps
               <span>{module.coachName}</span>
             </div>
           </div>
-          
+
           <div className="flex items-center space-x-1">
             <BarChart3 className="w-4 h-4 text-muted-foreground" />
-            <span className={`text-sm capitalize ${getSkillLevelColor(module.difficultyLevel)}`}>
+            <span className={`text-sm capitalize font-medium ${getSkillLevelColor(module.difficultyLevel)}`}>
               {module.difficultyLevel}
             </span>
           </div>

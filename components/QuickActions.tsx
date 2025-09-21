@@ -8,28 +8,35 @@ const actions = [
     description: 'Connect with players at your skill level',
     icon: Users,
     href: '/players',
-    color: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
+    color: 'bg-primary/10 text-primary border-primary/20',
   },
   {
     title: 'Book a Court',
     description: 'Reserve courts for your next game',
     icon: MapPin,
     href: '/courts',
-    color: 'bg-green-500/10 text-green-400 border-green-500/20',
+    color: 'bg-accent/10 text-accent border-accent/20',
   },
   {
     title: 'Join Discussion',
     description: 'Participate in community conversations',
     icon: MessageSquare,
     href: '/community',
-    color: 'bg-purple-500/10 text-purple-400 border-purple-500/20',
+    color: 'bg-secondary/10 text-secondary border-secondary/20',
   },
   {
     title: 'Start Training',
     description: 'Access training modules and drills',
     icon: PlayCircle,
     href: '/training',
-    color: 'bg-accent/10 text-accent border-accent/20',
+    color: 'bg-primary-600/10 text-primary-600 border-primary-600/20',
+  },
+  {
+    title: 'Find Sponsors',
+    description: 'Connect with businesses for partnerships',
+    icon: Handshake,
+    href: '/sponsors',
+    color: 'bg-accent-600/10 text-accent-600 border-accent-600/20',
   },
 ];
 
@@ -44,7 +51,7 @@ export function QuickActions() {
         </button>
       </div>
       
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
         {actions.map((action) => {
           const Icon = action.icon;
           return (
